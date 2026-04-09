@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Sistema de Segurança com Bloqueio</h2>
+    <input type="text" id="usuario" placeholder="Digite o usuário">
+    <input type="number" id="senha" placeholder="Digite a senha">
+    <button onclick="verificarSenha()">Verificar Senha</button>
+
+    <script>
+        function verificarSenha() {
+            let usuario = document.getElementById("usuario").value;
+            let senha = document.getElementById("senha").value;
+            let pessoa1 = "maria";
+            let tentativas = 3;
+
+            while (tentativas > 0) {
+                if (usuario === pessoa1 && senha == 1234) {
+                    alert("Acesso concedido. Bem-vinda, " + pessoa1 + "!");
+                    return;
+                } else {
+                    alert("Usuário ou senha incorretos. Tente novamente.");
+                    document.getElementById("usuario").value = "";
+                    document.getElementById("senha").value = "";
+                    tentativas--;
+                    if (tentativas => 0) {  
+                        // Permite tentar novamente
+                        return;
+                    }
+                }
+            }
+
+            // Após 3 tentativas incorretas
+            alert("Número de tentativas excedido. Acesso bloqueado.");
+            document.getElementById("usuario").disabled = true;
+            document.getElementById("senha").disabled = true;
+            document.querySelector("button").disabled = true;
+        }
+    </script>
+    
+</body>
+</html>
